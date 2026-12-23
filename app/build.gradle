@@ -1,0 +1,101 @@
+plugins {
+    id 'kotlin-kapt'
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'com.google.devtools.ksp'
+    id 'com.google.dagger.hilt.android'
+    id 'androidx.navigation.safeargs.kotlin'
+}
+
+def localProps = new Properties()
+def localPropsFile = rootProject.file("local.properties")
+if (localPropsFile.exists()) {
+    localPropsFile.withInputStream { stream ->
+        localProps.load(stream)
+    }
+}
+
+android {
+    namespace 'com.example.canMotorTracker'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.example.canMotorTracker"
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField "String", "API_LINK", "\"${localProps.getProperty("API_LINK")}\""
+        buildConfigField "String", "API_GLOBAL_SALT", "\"${localProps.getProperty("API_GLOBAL_SALT")}\""
+
+        buildConfigField "String", "MQTT_SERVER_URI", "\"${localProps.getProperty("MQTT_SERVER_URI")}\""
+        buildConfigField "Integer", "MQTT_SERVER_PORT", "${localProps.getProperty('MQTT_SERVER_PORT')}"
+        buildConfigField "String", "MQTT_USER_NAME", "\"${localProps.getProperty("MQTT_USER_NAME")}\""
+        buildConfigField "String", "MQTT_USER_PASSWORD", "\"${localProps.getProperty("MQTT_USER_PASSWORD")}\""
+
+        manifestPlaceholders = [ hostname: localProps.getProperty("API_LINK") ]
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            manifestPlaceholders = [ hostname: localProps.getProperty("API_LINK") ]
+        }
+        debug {
+            manifestPlaceholders = [ hostname: localProps.getProperty("API_LINK") ]
+        }
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = "1.8"
+    }
+
+    buildFeatures {
+        viewBinding true
+        buildConfig true
+    }
+}
+
+dependencies {
+    def nav_version = "2.5.3"
+
+    //Gson
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-simplexml:2.9.0'
+    //OkHttp
+    implementation 'com.squareup.okhttp3:okhttp:4.7.2'
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.7.2'
+    // MQTT
+    implementation 'com.github.hannesa2:paho.mqtt.android:4.2'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0' // Legacy library which is necessary for MQTT to work
+    // Hilt
+    implementation "com.google.dagger:hilt-android:2.47"
+    kapt "com.google.dagger:hilt-compiler:2.47"
+    // Nav
+    implementation "androidx.navigation:navigation-fragment-ktx:$nav_version"
+    implementation "androidx.navigation:navigation-ui-ktx:$nav_version"
+
+    implementation 'androidx.fragment:fragment-ktx:1.5.5'
+    implementation 'androidx.core:core-ktx:1.9.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.8.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.5.1'
+
+    //CardView
+    implementation "androidx.cardview:cardview:1.0.0"
+}
+
+kapt {
+    correctErrorTypes true
+}

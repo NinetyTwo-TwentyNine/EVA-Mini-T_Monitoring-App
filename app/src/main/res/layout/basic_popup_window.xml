@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:orientation="vertical"
+    android:padding="10dp"
+    android:layout_width="350dp"
+    android:layout_height="200dp"
+    android:background="@drawable/border_spinner">
+
+    <TextView
+        android:id = "@+id/popupText"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="Test Pop-Up"
+        android:textColor = "#FFFFFF"
+        android:textAlignment="center"/>
+
+    <EditText
+        android:id = "@+id/enterText"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="30dp"
+        android:text=""
+        android:inputType="textPassword"
+        android:hint="Enter tracker password"
+        android:textColorHint="#888888"
+        android:textColor = "#FFFFFF"
+        android:textAlignment="center"/>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_marginTop="40dp"
+        android:layout_width="330dp"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="10dp"
+        xmlns:tools="http://schemas.android.com/tools"
+        xmlns:app="http://schemas.android.com/apk/res-auto">
+
+        <TextView
+            android:id="@+id/yesButton"
+            style="@style/Button"
+            android:layout_width="93dp"
+            android:layout_height="31dp"
+            android:fontFamily="@font/roboto_light"
+            android:text="Yes"
+            android:textAlignment="center"
+            android:textSize="20sp"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <TextView
+            android:id="@+id/noButton"
+            style="@style/Button"
+            android:layout_width="93dp"
+            android:layout_height="31dp"
+            android:fontFamily="@font/roboto_light"
+            android:text="No"
+            android:textAlignment="center"
+            android:textSize="20sp"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</LinearLayout>

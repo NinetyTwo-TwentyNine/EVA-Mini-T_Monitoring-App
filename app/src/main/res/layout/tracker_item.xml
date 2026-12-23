@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <androidx.cardview.widget.CardView
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginTop="9dp"
+        android:layout_marginBottom="9dp"
+        android:layout_width="386dp"
+        android:layout_height="206dp"
+        app:cardBackgroundColor="#292B30"
+        app:cardCornerRadius="13dp">
+
+
+
+
+        <TextView
+            android:layout_width="50dp"
+            android:layout_height="31dp"
+            android:layout_gravity="top"
+
+            android:layout_marginStart="25.5dp"
+            android:layout_marginTop="25.5dp"
+
+            android:fontFamily="@font/roboto_medium"
+            android:gravity="start|center"
+            android:text="ID:"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp" />
+
+        <TextView
+            android:id="@+id/trackerId"
+            android:layout_width="260dp"
+            android:layout_height="31dp"
+            android:layout_gravity="top"
+
+            android:layout_marginStart="75.5dp"
+            android:layout_marginTop="25.5dp"
+
+            android:fontFamily="@font/roboto_medium"
+            android:gravity="start|center"
+            android:text="60102400077"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp" />
+
+        <TextView
+            android:layout_width="207dp"
+            android:layout_height="30dp"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="25.5dp"
+            android:layout_marginBottom="75.5dp"
+            android:fontFamily="@font/roboto_light"
+            android:gravity="bottom|start"
+            android:text="Last active:"
+            android:textColor="#8B8D92"
+            android:textSize="23sp" />
+
+        <TextView
+            android:id="@+id/last_active"
+            android:layout_width="207dp"
+            android:layout_height="60dp"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="25.5dp"
+            android:layout_marginBottom="15.5dp"
+            android:fontFamily="@font/roboto_light"
+            android:gravity="bottom|start"
+            android:text="May 12th"
+            android:textColor="#8B8D92"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/currentParams"
+            android:layout_width="102dp"
+            android:layout_height="51dp"
+            android:layout_gravity="end"
+            android:layout_marginTop="76.5dp"
+            android:layout_marginEnd="25.5dp"
+            android:fontFamily="@font/roboto_light"
+            android:gravity="end|top"
+            android:text="420а 418"
+            android:textColor="#8B8D92"
+            android:textSize="15sp" />
+
+        <TextView
+            android:layout_width="92dp"
+            android:layout_height="25dp"
+            android:layout_gravity="end|bottom"
+            android:layout_marginEnd="25.5dp"
+            android:layout_marginBottom="50.5dp"
+            android:fontFamily="@font/roboto_light"
+            android:gravity="end|bottom"
+            android:text="Subscribed:"
+            android:textColor="#8B8D92"
+            android:textSize="18sp" />
+
+        <TextView
+            android:id="@+id/isSubscribed"
+            android:layout_width="92dp"
+            android:layout_height="25dp"
+            android:layout_gravity="end|bottom"
+            android:layout_marginEnd="25.5dp"
+            android:layout_marginBottom="25.5dp"
+            android:fontFamily="@font/roboto_light"
+            android:gravity="end|bottom"
+            android:text="☑"
+            android:textColor="#8B8D92"
+            android:textSize="18sp" />
+
+        <Spinner
+            android:id="@+id/options_spinner"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:backgroundTint="#292B30"/>
+
+
+    </androidx.cardview.widget.CardView>
+
+</RelativeLayout>

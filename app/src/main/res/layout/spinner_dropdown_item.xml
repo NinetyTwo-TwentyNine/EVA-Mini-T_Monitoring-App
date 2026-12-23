@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:singleLine="true"
+    android:background="@drawable/border_spinner_dropdown"
+    android:layout_width="385dp"
+    android:layout_height="62dp"
+    android:fontFamily="@font/roboto_light"
+    android:paddingStart="13dp"
+    android:paddingTop="19dp"
+    android:paddingBottom="19dp"
+    android:textColor="#FFFFFF"
+    android:textSize="20sp"/>

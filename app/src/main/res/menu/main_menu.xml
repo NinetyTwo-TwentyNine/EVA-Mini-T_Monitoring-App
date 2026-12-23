@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:context=".MainActivity">
+
+    <item
+        android:id="@+id/reloadButton"
+        android:icon="@drawable/icon_reload"
+        android:title="reload"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/fragment_bluetooth"
+        android:icon="@drawable/icon_module_bluetooth"
+        android:title="bluetooth"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/fragment_login"
+        android:icon="@drawable/icon_module_main"
+        android:title="login"
+        app:showAsAction="always" />
+
+    <item
+        android:id="@+id/settings"
+        android:icon="@drawable/icon_setting"
+        android:title="settings"
+        app:showAsAction="always" />
+</menu>
